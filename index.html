@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOMIBUSA — José Miguel Bueno Sánchez | Senior Mobile Developer</title>
+  <meta name="description" content="Portafolio de José Miguel Bueno Sánchez (Jomibusa), Senior Mobile Developer especializado en Android, KMP, iOS y Flutter. Apps en Google Play, Fintech, NFC y Clean Architecture." />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="JOMIBUSA — Senior Mobile Developer" />
+  <meta property="og:description" content="Android | KMP | iOS | Flutter — Portafolio, experiencia Fintech/Mobile y apps publicadas en Google Play." />
+  <meta property="og:image" content="assets/images/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="assets/images/logo-jomibusa.jpg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle Circuit Board SVG Background -->
+  <div class="circuit-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#0077FF" stroke-width="1.2" opacity="0.12">
+        <path d="M0 120 H220 L260 160 H420" />
+        <circle cx="420" cy="160" r="4" fill="#00D8FF" />
+        <path d="M0 240 H140 L190 290 H310 L350 250 H520" />
+        <circle cx="520" cy="250" r="3.5" fill="#0077FF" />
+        <path d="M1440 140 H1180 L1120 200 H960" />
+        <circle cx="960" cy="200" r="4" fill="#00D8FF" />
+        <path d="M1440 320 H1260 L1210 370 H1080 L1040 330 H910" />
+        <circle cx="910" cy="330" r="3.5" fill="#0077FF" />
+        <path d="M120 900 V720 L170 670 V520" />
+        <circle cx="170" cy="520" r="4" fill="#00D8FF" />
+        <path d="M1320 900 V700 L1260 640 V490" />
+        <circle cx="1260" cy="490" r="4" fill="#00D8FF" />
+        <path d="M620 0 V90 L670 140 H780 L830 90 V0" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link" aria-label="Jomibusa Home">
+        <img src="assets/images/logo-jomibusa.jpg" alt="Jomibusa Logo" class="brand-logo" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-title">JOMIBUSA</span>
+          <span class="brand-sub mono-accent">MOBILE DEV</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#about" class="nav-link" data-i18n="nav.about">Sobre mí</a>
+        <a href="#apps" class="nav-link" data-i18n="nav.apps">Apps</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.experience">Experiencia</a>
+        <a href="#stack" class="nav-link" data-i18n="nav.stack">Stack</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="assets/cv/CV_Jose_Miguel_Bueno_ES.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-cyan" id="navCvBtn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span data-i18n="nav.cv">CV</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO + BENTO OVERVIEW -->
+    <section class="hero section" id="about">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Hero Left Column -->
+          <div class="hero-content reveal">
+            <div class="status-badge mono-accent">
+              <span class="status-dot"></span>
+              <span data-i18n="hero.badge">SENIOR MOBILE DEVELOPER · COLOMBIA</span>
+            </div>
+
+            <h1 class="hero-title">
+              José Miguel<br />
+              <span class="text-gradient">Bueno Sánchez</span>
+            </h1>
+
+            <p class="hero-platforms mono-accent">ANDROID | KMP | IOS | FLUTTER</p>
+
+            <p class="hero-desc" data-i18n="hero.desc">
+              Ingeniero de Sistemas especializado en arquitectura móvil nativa y multiplataforma. Más de 6 años diseñando aplicaciones de alto impacto, SDKs de pagos NFC/Tap-to-Phone, wallets bancarias y apps propias publicadas en Google Play.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#apps" class="btn btn-primary">
+                <span data-i18n="hero.ctaApps">Explorar mis Apps</span>
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+
+              <a href="#contact" class="btn btn-secondary">
+                <span data-i18n="hero.ctaCv">Hoja de Vida (ES / EN)</span>
+              </a>
+            </div>
+
+            <div class="social-row">
+              <a href="https://github.com/jomibusa" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a href="https://linkedin.com/in/jomibusa" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="https://play.google.com/store/apps/dev?id=8377173030168056491" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Google Play">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                </svg>
+                <span>Google Play</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual Card -->
+          <div class="hero-visual reveal">
+            <div class="visual-frame">
+              <img src="assets/images/hero-workspace.jpg" alt="Jomibusa Mobile Developer Workspace" class="hero-img" />
+              <div class="visual-overlay-bar">
+                <span class="mono-accent">● Clean Architecture</span>
+                <span class="mono-accent">NFC · Tap-to-Phone · SDKs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento Highlights Row -->
+        <div class="bento-stats reveal">
+          <article class="bento-card stat-card">
+            <span class="stat-number">6+</span>
+            <h3 class="stat-label" data-i18n="stats.yearsTitle">Años de experiencia</h3>
+            <p class="stat-sub" data-i18n="stats.yearsSub">Fintech, banca, salud y apps de consumo masivo.</p>
+          </article>
+
+          <article class="bento-card stat-card">
+            <span class="stat-number">5</span>
+            <h3 class="stat-label" data-i18n="stats.appsTitle">Apps en Google Play</h3>
+            <p class="stat-sub" data-i18n="stats.appsSub">Seguridad, utilidades, entretenimiento y gaming.</p>
+          </article>
+
+          <article class="bento-card ecosystems-card">
+            <div class="ecosystems-header">
+              <span class="tech-tag" data-i18n="stats.ecoTag">ECOSISTEMAS</span>
+              <span class="mono-accent text-cyan">4+</span>
+            </div>
+            <div class="platform-icons-row" aria-label="Android, Kotlin, Flutter, Swift, Apple">
+              <!-- Official unaltered brand colors -->
+              <div class="platform-chip" title="Android">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path fill="#3DDC84" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 00-8.94 0L5.65 5.67c-.19-.29-.54-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
+                </svg>
+                <span>Android</span>
+              </div>
+              <div class="platform-chip" title="Kotlin / KMP">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="kotlinGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#0095D5"/>
+                      <stop offset="50%" stop-color="#7F52FF"/>
+                      <stop offset="100%" stop-color="#E44857"/>
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#kotlinGrad)" d="M2 2h20L12 12l10 10H2V2z"/>
+                </svg>
+                <span>Kotlin</span>
+              </div>
+              <div class="platform-chip" title="Flutter">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path fill="#54C5F8" d="M14.314 2L4.314 12l3.08 3.08L20.474 2h-6.16z"/>
+                  <path fill="#54C5F8" d="M14.314 11.228L8.93 16.612l3.08 3.08 8.464-8.464h-6.16z"/>
+                  <path fill="#01579B" d="M12.01 19.692L14.314 22h6.16l-5.384-5.388-3.08 3.08z"/>
+                  <path fill="#29B6F6" d="M8.93 16.612l3.08 3.08 3.08-3.08-3.08-3.08-3.08 3.08z"/>
+                </svg>
+                <span>Flutter</span>
+              </div>
+              <div class="platform-chip" title="Swift">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path fill="#F05138" d="M21.985 16.517c.018-.05.035-.1.05-.152 1.25-3.83-.352-8.573-4.186-11.095a11.34 11.34 0 012.712 7.515c-.068 1.072-.307 2.094-.683 3.035-2.752-1.894-5.94-4.742-8.215-7.614-.09-.114-.176-.23-.26-.346 2.138 3.553 5.106 6.727 7.367 8.472-2.677-.926-6.298-3.516-9.504-6.988a22.1 22.1 0 01-1.693-2.06c1.552 3.164 4.172 6.663 7.344 9.048-1.423.437-3.038.497-4.725.09a11.11 11.11 0 01-6.27-4.01c.764 1.66 2.025 3.245 3.744 4.442 3.314 2.31 7.674 2.845 11.275 1.38.758-.308 1.547-.147 2.136.322.587.468.936 1.158 1.06 1.883.48-1.367.352-2.852-.148-3.922z"/>
+                </svg>
+                <span>Swift</span>
+              </div>
+              <div class="platform-chip" title="iOS / Apple">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path fill="#FFFFFF" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.08.08 2.16-.54 2.82-1.34z"/>
+                </svg>
+                <span>iOS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card stat-card">
+            <span class="stat-number">M.Sc.</span>
+            <h3 class="stat-label" data-i18n="stats.eduTitle">Máster Android</h3>
+            <p class="stat-sub" data-i18n="stats.eduSub">TECH Universidad Tecnológica + Ing. de Sistemas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOOGLE PLAY APPS SHOWCASE -->
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker mono-accent" data-i18n="apps.kicker">// GOOGLE PLAY PORTFOLIO</span>
+            <h2 class="section-title" data-i18n="apps.title">Aplicaciones Publicadas</h2>
+            <p class="section-subtitle" data-i18n="apps.subtitle">
+              Productos propios diseñados, desarrollados y publicados en Google Play Store. Filtra por categoría o abre cada ficha técnica.
+            </p>
+          </div>
+
+          <a href="https://play.google.com/store/apps/dev?id=8377173030168056491" target="_blank" rel="noopener noreferrer" class="btn btn-outline-cyan">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+            </svg>
+            <span data-i18n="apps.viewStore">Ver perfil en Google Play</span>
+          </a>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar reveal" id="appFilters" role="tablist" aria-label="Filtrar aplicaciones">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="apps.filterAll">Todas (5)</button>
+          <button type="button" class="filter-btn" data-filter="security" data-i18n="apps.filterSecurity">Seguridad</button>
+          <button type="button" class="filter-btn" data-filter="utilities" data-i18n="apps.filterUtilities">Utilidades</button>
+          <button type="button" class="filter-btn" data-filter="entertainment" data-i18n="apps.filterEntertainment">Entretenimiento</button>
+          <button type="button" class="filter-btn" data-filter="gaming" data-i18n="apps.filterGaming">Gaming</button>
+        </div>
+
+        <!-- Dynamic Apps Grid -->
+        <div class="apps-grid" id="appsGrid"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE EXPERIENCE & EDUCATION -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker mono-accent" data-i18n="exp.kicker">// TRAYECTORIA PROFESIONAL</span>
+            <h2 class="section-title" data-i18n="exp.title">Experiencia &amp; Formación</h2>
+            <p class="section-subtitle" data-i18n="exp.subtitle">
+              Selecciona cada empresa para explorar mi impacto, arquitecturas aplicadas y tecnologías clave.
+            </p>
+          </div>
+        </div>
+
+        <!-- Master-Detail Experience Hub -->
+        <div class="exp-hub reveal">
+          <div class="exp-tabs" id="expTabs" role="tablist" aria-label="Empresas"></div>
+          <div class="exp-detail-panel bento-card" id="expDetail" role="tabpanel"></div>
+        </div>
+
+        <!-- Education & Thesis Bento Row -->
+        <div class="edu-header reveal">
+          <h3 class="subsection-title" data-i18n="edu.title">Formación Académica &amp; Destacados</h3>
+        </div>
+        <div class="edu-grid reveal" id="eduGrid"></div>
+      </div>
+    </section>
+
+    <!-- TECH STACK & ARCHITECTURE MATRIX -->
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker mono-accent" data-i18n="stack.kicker">// ARQUITECTURA &amp; HERRAMIENTAS</span>
+            <h2 class="section-title" data-i18n="stack.title">Stack Tecnológico</h2>
+            <p class="section-subtitle" data-i18n="stack.subtitle">
+              Dominio completo del ciclo de vida móvil: desde diseño de UI y arquitectura limpia hasta pagos NFC y despliegue en tiendas.
+            </p>
+          </div>
+        </div>
+
+        <div class="stack-grid reveal" id="stackGrid"></div>
+      </div>
+    </section>
+
+    <!-- CV DOWNLOAD & CONTACT HUB -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-bento reveal">
+          <!-- Left: Contact CTA -->
+          <div class="bento-card contact-main">
+            <span class="section-kicker mono-accent" data-i18n="contact.kicker">// HABLEMOS</span>
+            <h2 class="section-title" data-i18n="contact.title">¿Construimos tu próxima app móvil?</h2>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Disponible para retos de ingeniería móvil senior, arquitectura Android/iOS/KMP/Flutter y proyectos de alto impacto.
+            </p>
+
+            <div class="email-box">
+              <div class="email-info">
+                <span class="mono-accent email-label" data-i18n="contact.emailLabel">CORREO DIRECTO</span>
+                <a href="mailto:jomibusadeveloper@gmail.com" class="email-address">jomibusadeveloper@gmail.com</a>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-cyan" id="copyEmailBtn">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-i18n="contact.copy">Copiar</span>
+              </button>
+            </div>
+
+            <div class="contact-links-grid">
+              <a href="https://linkedin.com/in/jomibusa" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+                <span class="mono-accent">LINKEDIN</span>
+                <strong>/in/jomibusa ↗</strong>
+              </a>
+              <a href="https://github.com/jomibusa" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+                <span class="mono-accent">GITHUB</span>
+                <strong>@jomibusa ↗</strong>
+              </a>
+              <a href="https://play.google.com/store/apps/dev?id=8377173030168056491" target="_blank" rel="noopener noreferrer" class="contact-link-card">
+                <span class="mono-accent">GOOGLE PLAY</span>
+                <strong>Jomibusa Dev ↗</strong>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Bilingual CV Card -->
+          <div class="bento-card cv-card">
+            <div class="cv-card-top">
+              <span class="tech-tag" data-i18n="contact.cvTag">HOJA DE VIDA · PDF</span>
+              <h3 class="cv-title" data-i18n="contact.cvTitle">Descarga mi CV</h3>
+              <p class="cv-desc" data-i18n="contact.cvDesc">
+                Versión completa y actualizada en español e inglés lista para reclutadores y equipos técnicos.
+              </p>
+            </div>
+
+            <div class="cv-buttons">
+              <a href="assets/cv/CV_Jose_Miguel_Bueno_ES.pdf" download class="cv-download-item">
+                <div class="cv-lang-badge mono-accent">ES</div>
+                <div class="cv-item-text">
+                  <strong data-i18n="contact.cvEsTitle">Hoja de Vida (Español)</strong>
+                  <span>PDF · José Miguel Bueno Sánchez</span>
+                </div>
+                <svg class="icon-sm cv-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </a>
+
+              <a href="assets/cv/CV_Jose_Miguel_Bueno_EN.pdf" download class="cv-download-item">
+                <div class="cv-lang-badge mono-accent">EN</div>
+                <div class="cv-item-text">
+                  <strong data-i18n="contact.cvEnTitle">Resume (English)</strong>
+                  <span>PDF · José Miguel Bueno Sánchez</span>
+                </div>
+                <svg class="icon-sm cv-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="cv-meta mono-accent">
+              <span>📍 Colombia (Remoto / Global)</span>
+              <span>🌐 ES (Nativo) · EN (B1+)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo-jomibusa.jpg" alt="Jomibusa Logo" class="brand-logo" width="36" height="36" />
+        <div>
+          <strong class="brand-title">JOMIBUSA</strong>
+          <p class="footer-copy" data-i18n="footer.copy">© 2026 José Miguel Bueno Sánchez. Todos los derechos reservados.</p>
+        </div>
+      </div>
+
+      <a href="#top" class="back-to-top mono-accent" data-i18n="footer.top">↑ Volver arriba</a>
+    </div>
+  </footer>
+
+  <!-- APP DETAIL MODAL -->
+  <div class="modal-backdrop" id="appModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast mono-accent" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
