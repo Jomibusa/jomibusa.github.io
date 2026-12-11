@@ -52,6 +52,12 @@
     return PORTFOLIO_DATA[currentLang] || PORTFOLIO_DATA.es;
   }
 
+  function trackEvent(eventName, params = {}) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, params);
+    }
+  }
+
   function applyStaticTranslations() {
     const data = getData();
     document.documentElement.lang = currentLang;
@@ -121,12 +127,22 @@
     appsGrid.querySelectorAll(".app-detail-trigger").forEach((btn) => {
       btn.addEventListener("click", () => openAppModal(btn.dataset.appId));
     });
+
+    appsGrid.querySelectorAll(".app-link-inline").forEach((link) => {
+      link.addEventListener("click", () => {
+        const card = link.closest(".app-card");
+        const appName = card ? card.querySelector(".app-title")?.textContent : "unknown";
+        trackEvent("google_play_click", { app_name: appName, source: "card" });
+      });
+    });
   }
 
   function openAppModal(appId) {
     const data = getData();
     const app = data.apps.find((a) => a.id === appId);
     if (!app) return;
+
+    trackEvent("app_modal_open", { app_id: app.id, app_name: app.name });
 
     modalBody.innerHTML = `
       <div class="modal-app-header">
@@ -152,11 +168,18 @@
       </div>
 
       <div class="modal-footer">
-        <a href="${app.playUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <a href="${app.playUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary modal-play-cta">
           ${data.ui["apps.modalOpenPlay"]} ↗
         </a>
       </div>
     `;
+
+    const modalPlayCta = modalBody.querySelector(".modal-play-cta");
+    if (modalPlayCta) {
+      modalPlayCta.addEventListener("click", () => {
+        trackEvent("google_play_click", { app_name: app.name, source: "modal" });
+      });
+    }
 
     appModal.classList.add("open");
     appModal.setAttribute("aria-hidden", "false");
@@ -277,7 +300,21 @@
     btn.addEventListener("click", () => {
       currentLang = btn.dataset.lang;
       localStorage.setItem("jomibusa_lang", currentLang);
+      trackEvent("language_switch", { language: currentLang });
       renderAll();
+    });
+  });
+
+  if (navCvBtn) {
+    navCvBtn.addEventListener("click", () => {
+      trackEvent("cv_download", { language: currentLang, location: "navbar" });
+    });
+  }
+
+  document.querySelectorAll(".cv-download-item").forEach((link) => {
+    link.addEventListener("click", () => {
+      const lang = link.getAttribute("href")?.includes("_EN.pdf") ? "en" : "es";
+      trackEvent("cv_download", { language: lang, location: "contact_card" });
     });
   });
 
@@ -303,6 +340,7 @@
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", async () => {
       const email = "jomibusadeveloper@gmail.com";
+      trackEvent("email_copy", { method: "button" });
       try {
         await navigator.clipboard.writeText(email);
         showToast(getData().ui["contact.copied"]);
